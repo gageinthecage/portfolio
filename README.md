@@ -1,27 +1,18 @@
-# Gage William Boyd — Portfolio
+# Gage Boyd, portfolio
 
-Single-page portfolio (Next.js 16 + Tailwind v4 + framer-motion + Vanta waves),
-format modeled on ciangoon.dev, dark/classy aesthetic. Deployed on Vercel (soon).
+Next.js 16, React 19, TypeScript and plain CSS.
 
-## Edit content
+    npm install
+    npm run dev
 
-**All text and data live in `src/content/site.ts`** — name, taglines, summary,
-links (GitHub/LinkedIn/email/phone), experience entries, projects, interests,
-section titles, loading captions. Components never hardcode content.
+## Change the words
+- Home, Experience and About: `src/content/site.ts`
+- The rows on Projects and Research: `src/content/work.ts`
+- The full pages: `src/content/pages/`, one file each
+- The photo: add a square picture to `public/` under a new name, then point `portrait` in `site.ts` at it (reusing a name can keep showing the old one)
+- The résumé: `public/Gage-Boyd-Resume.pdf`
 
-Swap the placeholder headshot by replacing `public/headshot-placeholder.svg`
-(and the `src` in `src/components/Hero.tsx`). Company logos live in `public/logos/`;
-set `logoLight: true` on an experience item whose logo needs a white box.
+## Pages that aren't public yet
+They live in `held/`, which git ignores, so they never reach GitHub or the live site. If the folder is there, `npm run dev` shows them, along with notes in dashed boxes.
 
-## Re-theme
-
-All colors route through CSS variables at the top of `src/app/globals.css`
-(`--background`, `--accent`, glass surface/hairline tokens…). Fonts are wired in
-`src/app/layout.tsx` → `--font-sans` / `--font-mono`.
-
-## Structure
-
-- `src/app/page.tsx` — assembles: Preloader → Vanta background → Navbar → Hero →
-  Experience → Projects → Interests → Footer
-- `DESIGN.md` — the binding visual spec (format + interaction language)
-- Detail pages per project/job: planned, will be in-domain routes (`/work/...`, `/projects/...`)
+To publish one, move its page into `src/content/pages/` with the figures it uses, add it to `index.ts` there, and add its row to `work.ts`.

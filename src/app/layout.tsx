@@ -1,42 +1,27 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Ysabeau } from "next/font/google";
+import Nav from "@/components/Nav";
+import { site } from "@/content/site";
 import "./globals.css";
 
-// Display: modern grotesque (closest free stand-in for Protage).
-// Swap to next/font/local when the licensed Protage files are available.
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const ysabeau = Ysabeau({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-ysabeau" });
 
 export const metadata: Metadata = {
-  title: "Gage William Boyd",
-  description:
-    "Computer Science & Mathematics student at Northern Arizona University — machine learning research, projects, and interests.",
+  metadataBase: new URL("https://portfolio-zeta-sage-65.vercel.app"),
+  title: { default: site.name, template: `%s, ${site.name}` },
+  description: site.description,
+  openGraph: { title: site.name, description: site.description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#dfe2e3" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+    <html lang="en" className={ysabeau.variable}>
+      <body>
+        <a className="skip" href="#content">Skip to the page</a>
+        <Nav name={site.name} resume={site.links.resume} />
+        <div id="content">{children}</div>
       </body>
     </html>
   );
